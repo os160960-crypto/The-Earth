@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>태양과 지구의 공전 애니메이션</title>
+    <style>
+        body {
+            background: radial-gradient(ellipse at center, #222 60%, #000 100%);
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .space {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+        }
+        .sun {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, #ffe066 70%, #ffae00 100%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 60px 30px #ffd70088;
+        }
+        .orbit {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 350px;
+            height: 350px;
+            border: 1px dashed #555;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .earth {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle, #3fa9f5 70%, #1a237e 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 20px 5px #3fa9f588;
+            transform: translate(-50%, -50%) rotate(0deg) translate(175px, 0);
+            animation: earth-orbit 6s linear infinite;
+        }
+        @keyframes earth-orbit {
+            from {
+                transform: translate(-50%, -50%) rotate(0deg) translate(175px, 0);
+            }
+            to {
+                transform: translate(-50%, -50%) rotate(360deg) translate(175px, 0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="space">
+        <div class="sun"></div>
+        <div class="orbit"></div>
+        <div class="earth"></div>
+    </div>
+</body>
+</html>
